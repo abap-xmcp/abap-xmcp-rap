@@ -1,0 +1,5 @@
+@EndUserText.label: 'XMCP: Tunnel for MCP messages'
+define service ZXMCP_TUNNEL {
+  expose ZXMCP_R_Server as Server;
+  expose ZXMCP_R_Message as Message;
+}

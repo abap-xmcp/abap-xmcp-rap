@@ -1,0 +1,12 @@
+unmanaged implementation in class zbp_xmcp_r_server unique;
+strict ( 2 );
+
+define behavior for ZXMCP_R_Server alias Server
+lock master
+authorization master ( global )
+{
+  field ( readonly ) Area, Name;
+
+  // Passes an MCP message to a registered server and returns its answer
+  static action Call parameter ZXMCP_A_Request result [1] ZXMCP_A_Response;
+}

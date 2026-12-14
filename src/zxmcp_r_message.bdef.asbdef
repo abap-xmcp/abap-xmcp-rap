@@ -1,0 +1,14 @@
+unmanaged implementation in class zbp_xmcp_r_message unique;
+strict ( 2 );
+
+define behavior for ZXMCP_R_Message alias Message
+lock master
+authorization master ( global )
+{
+  // Creating a message passes it to a registered server; the answer is
+  // produced in the save phase and read back with the created entity.
+  // The key is assigned by the create handler.
+  create;
+
+  field ( readonly ) MessageId, Status, ContentType, ResponseBody;
+}
